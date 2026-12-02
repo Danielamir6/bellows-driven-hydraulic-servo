@@ -92,6 +92,22 @@ test('the report names the assignment figure and the five sandbox checks', () =>
   assert.equal(Model.checks(params.nominalSI()).length, 5);
 });
 
+test('cover page has the course, group and students, without "Phase 2"', () => {
+  const c = report.cover;
+  assert.equal(c.project, 'Course Project');
+  assert.equal(c.course, 'MDPG341 – System Dynamics and Control');
+  assert.equal(c.submittedTo, 'Prof. Yasser H. Anis');
+  assert.equal(c.group, 'Group 8');
+  assert.equal(c.students.length, 5);
+  assert.deepEqual(c.students.map((s) => s.id), ['91240480', '91240119', '91240694', '91240281', '91241044']);
+  assert.ok(!/phase\s*2/i.test(JSON.stringify(c)));
+  assert.deepEqual(c.logos.map((l) => l.src), ['assets/cairo-university-logo.png', 'assets/faculty-logo.png']);
+  for (const l of c.logos) {
+    assert.ok(fs.existsSync(path.join(__dirname, '..', l.src)), l.src);
+    assert.ok(l.alt);
+  }
+});
+
 test('step 6 is a placeholder with no simulation results', () => {
   const holders = report.blocks.filter((b) => b.type === 'placeholder');
   assert.equal(holders.length, 1);

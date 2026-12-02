@@ -38,9 +38,28 @@ sub { font-size: 0.75em; line-height: 0; font-style: italic; }
 ol { padding-left: 24px; }
 li { margin: 5px 0; }
 
-.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 8px 24px; margin-top: 18px; }
-.fields label { display: flex; gap: 8px; align-items: baseline; color: var(--soft); }
-.fields input { flex: 1; min-width: 0; font: inherit; color: var(--ink); border: 0; border-bottom: 1px solid var(--soft); padding: 4px 2px; background: none; }
+/* Cover page, set in a serif face like the department's cover */
+.cover { text-align: center; color: #111; font-family: "Times New Roman", Times, serif; padding-bottom: 8px; }
+.cover p { margin: 0; }
+/* Both logos share one height, so the tall university logo and the round faculty logo look balanced. */
+.cover-logos { display: flex; justify-content: center; align-items: center; gap: clamp(32px, 10vw, 110px); margin: 8px 0 18px; }
+.cover-logos img { height: 140px; width: auto; }
+.cover-university { font-size: 29px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.01em; }
+.cover-faculty { font-size: 19px; margin-top: 6px; }
+.cover-department { font-size: 16px; margin-top: 4px; }
+.cover-course { font-size: 16px; font-weight: 700; text-transform: uppercase; margin-top: 26px; }
+.cover h1.cover-project { font: 700 40px/1.15 "Times New Roman", Times, serif; color: #111; margin-top: 10px; }
+.cover-topic { font-size: 20px; margin-top: 8px; }
+.cover-system { font-size: 25px; font-weight: 700; margin-top: 10px; }
+.cover-label { font-size: 15px; margin-top: 28px; }
+.cover-name { font-size: 23px; font-weight: 700; margin-top: 6px; }
+.cover-by { font-size: 19px; font-weight: 700; margin-top: 18px; }
+.cover-table { width: 100%; margin: 12px 0 0; font: 18px/1.35 "Times New Roman", Times, serif; color: #111; }
+.cover-table th, .cover-table td { border: 0; border-bottom: 1px solid #bbb; padding: 5px 12px; text-align: center; background: none; color: #111; }
+.cover-table thead th { background: #e3e3e3; font-weight: 700; border-top: 1px solid #bbb; }
+.cover-table td:first-child { font-family: Arial, "Segoe UI", Tahoma, sans-serif; font-size: 16px; }
+.cover-table th:first-child { width: 68%; }
+.cover-year { font-size: 18px; font-weight: 700; margin-top: 6px; }
 
 .eq { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; margin: 12px 0; overflow-x: auto; overflow-y: hidden; break-inside: avoid; }
 .eq math { font-size: 1.12em; padding: 4px 0; }
@@ -65,6 +84,8 @@ tr { break-inside: avoid; }
 @media print {
   body { background: none; padding: 0; font-size: 11pt; }
   .toolbar { display: none; }
+  .cover { break-after: page; padding-top: 6mm; }
+  .cover-table thead th { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .paper { max-width: none; padding: 0; }
   h1 { font-size: 22pt; }
   h2 { font-size: 16pt; margin-top: 20pt; }

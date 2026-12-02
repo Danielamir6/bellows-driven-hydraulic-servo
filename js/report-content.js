@@ -175,6 +175,30 @@
       title: 'Phase 2: System Representation and AI Sandbox Development',
       subtitle: 'Bellows-driven hydraulic servo (assignment Figure 2)',
       fields: ['Name(s)', 'ID(s)', 'Course', 'Instructor'],
+      // Cover page for report.html. The Word report still uses title, subtitle and fields.
+      cover: {
+        logos: [
+          { src: 'assets/cairo-university-logo.png', alt: 'Cairo University logo' },
+          { src: 'assets/faculty-logo.png', alt: 'Faculty of Engineering, Cairo University logo' },
+        ],
+        university: 'Cairo University',
+        faculty: 'Faculty of Engineering',
+        department: 'Mechanical Design and Production Engineering Department',
+        course: 'MDPG341 – System Dynamics and Control',
+        project: 'Course Project',
+        topic: 'System Representation and AI Sandbox Development',
+        system: 'Bellows-Driven Hydraulic Servomechanism',
+        submittedTo: 'Prof. Yasser H. Anis',
+        group: 'Group 8',
+        students: [
+          { name: 'علي محمد عبدالتواب', id: '91240480' },
+          { name: 'أحمد محمد عبد الفتاح محمد', id: '91240119' },
+          { name: 'محمد هشام أحمد حلمي فهمي', id: '91240694' },
+          { name: 'دانيال أمير لطفي توفيق', id: '91240281' },
+          { name: 'محمد علاء عبد الله علي', id: '91241044' },
+        ],
+        year: 'Academic Year 2026/2027',
+      },
       blocks,
     };
   }

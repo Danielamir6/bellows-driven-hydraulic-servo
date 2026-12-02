@@ -71,19 +71,58 @@
     },
   };
 
-  const header = el('header');
-  header.append(el('h1', '', report.title), el('p', 'subtitle', report.subtitle));
-  const fields = el('div', 'fields');
-  for (const name of report.fields) {
-    const label = el('label', '', name);
-    const input = document.createElement('input');
-    input.type = 'text';
-    input.autocomplete = 'off';
-    label.append(input);
-    fields.append(label);
+  // Cover page. Text goes in with textContent, so names show exactly as written.
+  function coverPage(c) {
+    const cover = el('header', 'cover');
+    const logos = document.createElement('div');
+    logos.className = 'cover-logos';
+    for (const l of c.logos) {
+      const img = document.createElement('img');
+      img.src = l.src;
+      img.alt = l.alt;
+      logos.append(img);
+    }
+    const line = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
+    const by = line('p', 'cover-by', 'Prepared by | ');
+    by.append(line('strong', '', c.group));
+
+    const table = document.createElement('table');
+    table.className = 'cover-table';
+    const head = table.createTHead().insertRow();
+    for (const h of ['Student name', 'Student ID']) {
+      const th = document.createElement('th');
+      th.scope = 'col';
+      th.textContent = h;
+      head.append(th);
+    }
+    const body = table.createTBody();
+    for (const s of c.students) {
+      const row = body.insertRow();
+      const name = row.insertCell();
+      name.textContent = s.name;
+      name.dir = 'auto'; // right-to-left for Arabic names
+      row.insertCell().textContent = s.id;
+    }
+
+    cover.append(
+      logos,
+      line('p', 'cover-university', c.university),
+      line('p', 'cover-faculty', c.faculty),
+      line('p', 'cover-department', c.department),
+      line('p', 'cover-course', c.course),
+      line('h1', 'cover-project', c.project),
+      line('p', 'cover-topic', c.topic),
+      line('p', 'cover-system', c.system),
+      line('p', 'cover-label', 'Submitted to'),
+      line('p', 'cover-name', c.submittedTo),
+      by,
+      table,
+      line('p', 'cover-year', c.year),
+    );
+    return cover;
   }
-  header.append(fields);
-  page.append(header, ...report.blocks.map((b) => render[b.type](b)));
+
+  page.append(coverPage(report.cover), ...report.blocks.map((b) => render[b.type](b)));
 
   document.getElementById('print').addEventListener('click', () => window.print());
 })();
