@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 660" width="800" height="660" role="img" aria-label="Schematic of the bellows-driven hydraulic servo">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#12336f"/></marker>
+    <pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="#12336f" stroke-width="1.2"/></pattern>
+    <style>
+      .l{fill:none;stroke:#12336f;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+      .t{fill:none;stroke:#12336f;stroke-width:1.2}
+      .o{fill:#dcecfb}
+      .s{fill:#12336f}
+      .w{fill:#fff;stroke:#12336f;stroke-width:2}
+      text{font:15px "Segoe UI",Arial,sans-serif;fill:#14213d}
+      .v{font:italic 19px Cambria,"Times New Roman",serif}
+      .u{font-size:13px}
+    </style>
+  </defs>
+  <rect width="800" height="660" fill="#fff"/>
+
+  <!-- air supply, ceiling and bellows -->
+  <path class="l" d="M103 96V62Q103 43 122 43H208M117 96V66Q117 57 126 57H208"/>
+  <path class="t" d="M262 50H216" marker-end="url(#a)"/>
+  <text x="270" y="55">Air pressure <tspan class="v">p</tspan><tspan class="u" dy="4">i</tspan><tspan dy="-4"> (input)</tspan></text>
+  <path fill="url(#h)" d="M50 82H102V96H50zM118 82H170V96H118z"/>
+  <path class="l" d="M50 96H170"/>
+  <path class="l" d="M84 96L74 104L88 112L74 120L88 128L74 136L88 144L74 152L88 160L84 170H136L132 160L146 152L132 144L146 136L132 128L146 120L132 112L146 104L136 96"/>
+  <text x="158" y="130">Bellows, area <tspan class="v">A</tspan><tspan class="u" dy="4">b</tspan></text>
+  <path class="l" d="M110 170V230"/>
+
+  <!-- spring -->
+  <path class="l" d="M110 230V330L94 337L126 351L94 365L126 379L94 393L126 407L94 421L126 435L110 442V560"/>
+  <text class="v" x="66" y="392">k</text>
+  <path class="t" d="M62 208V252" marker-end="url(#a)"/>
+  <text class="v" x="44" y="236">x</text>
+
+  <!-- top lever -->
+  <path class="l" style="stroke-width:4" d="M110 230H360"/>
+  <path class="w" d="M235 232L219 260H251z"/>
+  <path fill="url(#h)" d="M207 260H263V271H207z"/><path class="l" d="M207 260H263"/>
+  <path class="t" d="M112 206H233" marker-start="url(#a)" marker-end="url(#a)"/>
+  <path class="t" d="M237 206H358" marker-start="url(#a)" marker-end="url(#a)"/>
+  <path class="t" d="M235 196V226M110 198V222M360 198V222"/>
+  <text class="v" x="168" y="199">a</text><text class="v" x="293" y="199">a</text>
+  <path class="t" d="M386 252V208" marker-end="url(#a)"/>
+  <text class="v" x="396" y="236">x</text>
+
+  <!-- oil -->
+  <path class="o" d="M320 290H400V480H320zM612 283H688V487H612z"/>
+  <path class="o" d="M400 338H470L540 293H612V307H546L476 352H400zM400 432H470L540 477H612V463H546L476 418H400z"/>
+  <path class="o" d="M256 298H320V312H256zM256 378H320V392H256zM256 458H320V472H256z"/>
+
+  <!-- valve body, ports and passages -->
+  <path class="l" d="M256 298H320V290H400V338H470L540 293H612V283H688V487H612V477H540L470 432H400V480H320V472H256"/>
+  <path class="l" d="M256 312H320V378H256M256 392H320V458H256"/>
+  <path class="l" d="M612 307H546L476 352H400V418H476L546 463H612z"/>
+  <path class="t" d="M246 305H206" marker-end="url(#a)"/><text class="u" x="202" y="309" text-anchor="end">drain</text>
+  <path class="t" d="M206 385H246" marker-end="url(#a)"/><text class="u" x="202" y="382" text-anchor="end">oil supply</text><text class="u" x="202" y="399" text-anchor="end"><tspan class="v" font-size="16">p</tspan><tspan dy="3">s</tspan></text>
+  <path class="t" d="M246 465H206" marker-end="url(#a)"/><text class="u" x="202" y="469" text-anchor="end">drain</text>
+
+  <!-- spool -->
+  <path class="l" style="stroke-width:4" d="M360 230V508"/>
+  <path class="s" d="M321 339H399V351H321zM321 419H399V431H321z"/>
+  <text x="412" y="390">Spool valve</text>
+  <path class="t" d="M480 340.5L531 307.7" marker-end="url(#a)"/>
+  <text class="v" x="478" y="308">q</text>
+  <path class="t" d="M531 462.3L480 429.5" marker-end="url(#a)"/>
+  <text class="v" x="478" y="476">q</text>
+
+  <!-- cylinder, piston and load -->
+  <path class="l" style="stroke-width:5" d="M650 215V560"/>
+  <path class="s" d="M613 372H687V398H613z"/>
+  <rect class="w" x="600" y="120" width="100" height="95"/>
+  <text class="v" x="650" y="174" text-anchor="middle">m</text>
+  <text x="698" y="325">Pressure <tspan class="v">p</tspan><tspan class="u" dy="4">1</tspan></text>
+  <text x="698" y="390">Piston, <tspan class="v">A</tspan><tspan class="u" dy="4">p</tspan></text>
+  <text x="698" y="455">Pressure <tspan class="v">p</tspan><tspan class="u" dy="4">2</tspan></text>
+  <text x="698" y="508" class="u">friction <tspan class="v" font-size="17">f</tspan></text>
+  <path class="t" d="M650 568V622" marker-end="url(#a)"/>
+  <text x="664" y="616"><tspan class="v">y</tspan> (output)</text>
+
+  <!-- feedback lever -->
+  <path class="l" style="stroke-width:4" d="M110 560H650"/>
+  <path class="w" d="M380 562L364 590H396z"/>
+  <path fill="url(#h)" d="M352 590H408V601H352z"/><path class="l" d="M352 590H408"/>
+  <path class="t" d="M112 534H378" marker-start="url(#a)" marker-end="url(#a)"/>
+  <path class="t" d="M382 534H648" marker-start="url(#a)" marker-end="url(#a)"/>
+  <path class="t" d="M380 524V556M110 526V552"/>
+  <text class="v" x="240" y="528">b</text><text class="v" x="510" y="528">b</text>
+  <path class="t" d="M62 582V538" marker-end="url(#a)"/>
+  <text class="v" x="44" y="566">y</text>
+
+  <!-- joints -->
+  <circle class="w" cx="110" cy="230" r="5"/><circle class="w" cx="360" cy="230" r="5"/>
+  <circle class="w" cx="110" cy="560" r="5"/><circle class="w" cx="650" cy="560" r="5"/>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 370" width="1130" height="370" role="img" aria-label="Block diagram from air pressure to output displacement, with an inner flow feedback loop and a unity outer feedback loop">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 1L10 5L0 9z" fill="#12336f"/></marker>
+    <style>
+      .l{fill:none;stroke:#12336f;stroke-width:1.8}
+      .b{fill:#e6f0fc;stroke:#12336f;stroke-width:1.8}
+      .g{fill:none;stroke:#5b7fb5;stroke-width:1.2;stroke-dasharray:5 4}
+      .d{fill:#12336f}
+      text{font:14px "Segoe UI",Arial,sans-serif;fill:#14213d;text-anchor:middle}
+      .n{font-size:13px;fill:#35558a}
+      .v{font:italic 19px Cambria,"Times New Roman",serif}
+      .i{font:italic 12px Cambria,"Times New Roman",serif}
+      .r{font-style:normal}
+    </style>
+  </defs>
+  <rect width="1130" height="370" fill="#fff"/>
+
+  <!-- subsystem outlines -->
+  <rect class="g" x="72" y="52" width="196" height="136"/><text class="n" x="170" y="42">Bellows, spring and top lever</text>
+  <rect class="g" x="302" y="52" width="262" height="136"/><text class="n" x="433" y="42">Spool valve</text>
+  <rect class="g" x="610" y="52" width="104" height="136"/><text class="n" x="662" y="42">Piston force</text>
+  <rect class="g" x="746" y="52" width="298" height="136"/><text class="n" x="895" y="42">Load and output motion</text>
+
+  <!-- forward path -->
+  <path class="l" d="M16 125H88" marker-end="url(#a)"/>
+  <text class="v" x="36" y="112">P<tspan class="i" dy="4">i</tspan></text>
+  <rect class="b" x="88" y="95" width="70" height="60"/>
+  <text class="v" x="123" y="119">A<tspan class="i" dy="4">b</tspan></text><path class="l" d="M106 127H140"/><text class="v" x="123" y="147">k</text>
+  <path class="l" d="M158 125H217" marker-end="url(#a)"/>
+  <circle class="b" cx="232" cy="125" r="15"/><text x="207" y="117">+</text><text x="247" y="157">−</text>
+  <path class="l" d="M247 125H320" marker-end="url(#a)"/><text class="v" x="285" y="114">X</text>
+  <rect class="b" x="320" y="95" width="60" height="60"/><text class="v" x="350" y="131">K<tspan class="i r" dy="4">1</tspan></text>
+  <path class="l" d="M380 125H423" marker-end="url(#a)"/>
+  <circle class="b" cx="438" cy="125" r="15"/><text x="413" y="117">+</text><text x="453" y="157">−</text>
+  <path class="l" d="M453 125H486" marker-end="url(#a)"/>
+  <rect class="b" x="486" y="95" width="60" height="60"/>
+  <text class="v r" x="516" y="119">1</text><path class="l" d="M500 127H532"/><text class="v" x="516" y="146">K<tspan class="i r" dy="3">2</tspan></text>
+  <path class="l" d="M546 125H632" marker-end="url(#a)"/><text class="v" x="588" y="114"><tspan class="r">Δ</tspan>P</text>
+  <rect class="b" x="632" y="95" width="60" height="60"/><text class="v" x="662" y="131">A<tspan class="i" dy="4">p</tspan></text>
+  <path class="l" d="M692 125H768" marker-end="url(#a)"/><text class="v" x="730" y="114">F</text>
+  <rect class="b" x="768" y="95" width="92" height="60"/>
+  <text class="v r" x="814" y="119">1</text><path class="l" d="M780 127H848"/><text class="v" x="814" y="147">ms <tspan class="r">+</tspan> f</text>
+  <path class="l" d="M860 125H966" marker-end="url(#a)"/><text class="v" x="913" y="114">sY</text>
+  <rect class="b" x="966" y="95" width="60" height="60"/>
+  <text class="v r" x="996" y="119">1</text><path class="l" d="M980 127H1012"/><text class="v" x="996" y="146">s</text>
+  <path class="l" d="M1026 125H1114" marker-end="url(#a)"/><text class="v" x="1094" y="112">Y</text>
+
+  <!-- inner loop: piston flow -->
+  <circle class="d" cx="913" cy="125" r="3.5"/>
+  <path class="l" d="M913 125V235H692" marker-end="url(#a)"/>
+  <rect class="b" x="632" y="205" width="60" height="60"/><text class="v" x="662" y="241">A<tspan class="i" dy="4">p</tspan></text>
+  <path class="l" d="M632 235H438V140" marker-end="url(#a)"/><text class="v" x="535" y="226">Q</text>
+  <text class="n" x="662" y="284">Flow used by the piston</text>
+
+  <!-- outer loop: feedback lever -->
+  <circle class="d" cx="1064" cy="125" r="3.5"/>
+  <path class="l" d="M1064 125V325H692" marker-end="url(#a)"/>
+  <rect class="b" x="632" y="298" width="60" height="54"/><text class="v r" x="662" y="331">1</text>
+  <path class="l" d="M632 325H232V140" marker-end="url(#a)"/><text class="v" x="420" y="316">Y</text>
+  <text class="n" x="804" y="345">Feedback lever (equal arms b)</text>
+</svg>

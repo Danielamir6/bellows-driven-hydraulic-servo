@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bellows-Driven Hydraulic Servo – Interactive Sandbox</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <h1>Bellows-driven hydraulic servo</h1>
+      <p>Phase 2 sandbox. Change a parameter to see how the mechanism responds to a 1 kPa step.</p>
+    </div>
+    <a class="button" href="report.html">Read the report</a>
+  </header>
+
+  <main class="layout">
+    <section class="panel model-panel" aria-labelledby="model-title">
+      <div class="panel-head">
+        <h2 id="model-title">Working model</h2>
+        <div class="button-row" role="group" aria-label="Camera">
+          <button type="button" data-view="iso">Overall</button>
+          <button type="button" data-view="front">Front</button>
+          <button type="button" data-view="valve">Valve</button>
+          <button type="button" data-view="cylinder">Cylinder</button>
+          <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+          <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+          <button type="button" id="labels" aria-pressed="true">Labels</button>
+        </div>
+      </div>
+      <div id="scene" class="scene"></div>
+      <p id="part-info" class="part-info" aria-live="polite"></p>
+      <div class="playback">
+        <button type="button" id="play" class="primary">Pause</button>
+        <button type="button" id="replay">Replay</button>
+        <label class="scrub">Time
+          <input type="range" id="scrub" min="0" max="1" step="0.001" value="0">
+        </label>
+        <label>Speed
+          <select id="speed">
+            <option value="auto">Auto</option>
+            <option value="50">50× slower</option>
+            <option value="100">100× slower</option>
+            <option value="200">200× slower</option>
+            <option value="500">500× slower</option>
+            <option value="1000">1000× slower</option>
+          </select>
+        </label>
+      </div>
+      <dl class="live" aria-label="Values at the animation time">
+        <div><dt>Time</dt><dd id="live-t"></dd></div>
+        <div><dt>Spool x</dt><dd id="live-x"></dd></div>
+        <div><dt>Output y</dt><dd id="live-y"></dd></div>
+        <div><dt>Load pressure ΔP</dt><dd id="live-p"></dd></div>
+      </dl>
+      <p id="scale-note" class="scale-note"></p>
+      <p class="scale-note">Arrows show the net oil flow. The small open-center gaps in the valve are not enlarged with the motion, so arrows can appear to pass a land.</p>
+    </section>
+
+    <aside class="side">
+      <section class="panel" aria-labelledby="params-title">
+        <div class="panel-head">
+          <h2 id="params-title">Parameters</h2>
+          <button type="button" id="reset">Reset</button>
+        </div>
+        <div class="input-box">
+          <h3>Input</h3>
+          <div id="input-control"></div>
+          <p id="io-summary" class="io-summary" aria-live="polite"></p>
+        </div>
+        <h3 class="group-title">System</h3>
+        <div id="controls"></div>
+        <p class="hint">The lever arms are not listed: a = a and b = b, so they cancel out. K<sub>1</sub> and K<sub>2</sub> can be changed separately, even though one valve design links them.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="checks-title">
+        <h2 id="checks-title">Model checks</h2>
+        <p class="hint">Each check compares one effect the model leaves out with a limit. They cover the main effects, not every one.</p>
+        <ul id="checks" class="checks" aria-live="polite"></ul>
+      </section>
+    </aside>
+
+    <section class="panel results-panel" aria-labelledby="results-title">
+      <div class="panel-head">
+        <h2 id="results-title">Results</h2>
+        <div id="equation" class="equation"></div>
+      </div>
+      <dl id="results" class="results"></dl>
+    </section>
+
+    <section class="panel step-panel" aria-labelledby="step-title">
+      <h2 id="step-title">Unit-step response (1 kPa)</h2>
+      <p class="hint">This model is linear, so the output scales with the input. The times and overshoot % stay the same.</p>
+      <div id="step-chart" class="chart-box"></div>
+      <p class="hint">The shaded band is ±2% of the final value. The yellow line shows the animation time.</p>
+      <details>
+        <summary>Step response values</summary>
+        <table><thead><tr><th scope="col">Time (ms)</th><th scope="col">y (mm)</th></tr></thead><tbody id="step-table"></tbody></table>
+      </details>
+    </section>
+
+    <section class="panel bode-panel" aria-labelledby="bode-title">
+      <div class="panel-head">
+        <h2 id="bode-title">Bode plots</h2>
+        <div class="button-row" role="group" aria-label="Transfer function">
+          <button type="button" data-mode="T" aria-pressed="true">Closed loop T(s)</button>
+          <button type="button" data-mode="G" aria-pressed="false">Open loop G(s)</button>
+        </div>
+      </div>
+      <div id="bode-chart" class="chart-box"></div>
+      <details>
+        <summary>Bode plot values</summary>
+        <table><thead><tr><th scope="col">ω (rad/s)</th><th scope="col">Magnitude (dB)</th><th scope="col">Phase (°)</th></tr></thead><tbody id="bode-table"></tbody></table>
+      </details>
+    </section>
+  </main>
+
+  <noscript><p class="panel">This sandbox needs JavaScript.</p></noscript>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/OrbitControls.js"></script>
+  <script src="js/params.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
